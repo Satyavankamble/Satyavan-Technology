@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyavan Technology | Digital Engineering Company</title>
+<meta name="description" content="Satyavan Technology builds scalable web applications, enterprise software and mobile apps for modern businesses.">
+<meta name="keywords" content="Satyavan Technology, web development, mobile app development, enterprise software, digital engineering, software company India">
+<meta name="author" content="Satyavan Technology">
+<meta property="og:title" content="Satyavan Technology | Digital Engineering Company">
+<meta property="og:description" content="Scalable web, mobile and enterprise software solutions for modern businesses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://satyavantech.com/">
+<meta property="og:image" content="logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;color:#0F172A;background:#ffffff;line-height:1.6;}
+body.loading{overflow:hidden;}
+#page-loader{position:fixed;inset:0;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99998;transition:opacity .35s ease,visibility .35s ease;}
+#page-loader.hide{opacity:0;visibility:hidden;}
+.loader-ring{width:44px;height:44px;border:4px solid #dbeafe;border-top-color:#1E3A8A;border-radius:50%;animation:spin .9s linear infinite;}
+.loader-text{font-family:'Poppins',sans-serif;font-size:14px;color:#334155;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.no-select{-webkit-user-select:none;user-select:none;}
+#capture-shield{position:fixed;inset:0;background:rgba(2,6,23,.96);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:99999;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+#capture-shield.active{opacity:1;pointer-events:auto;}
+@media print{body{display:none !important;}}
+.container{width:90%;max-width:1200px;margin:auto;}
+.section{padding:90px 0;}
+h1,h2,h3{font-family:'Poppins',sans-serif;}
+h2{font-size:32px;margin-bottom:40px;text-align:center;}
+.btn{display:inline-block;padding:12px 25px;border-radius:6px;text-decoration:none;font-weight:500;transition:.3s;}
+.primary{background:#1E3A8A;color:#fff;}
+.primary:hover{background:#162a63;}
+.outline{border:2px solid #1E3A8A;color:#1E3A8A;}
+.outline:hover{background:#1E3A8A;color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.card{background:#fff;padding:30px;border:1px solid #e2e8f0;border-radius:10px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.7)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.card>*{position:relative;z-index:1;}
+.card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.card:hover::before{opacity:1;transform:scale(1);}
+
+header{position:sticky;top:0;background:rgba(255,255,255,.92);border-bottom:1px solid #e2e8f0;backdrop-filter:blur(10px);z-index:1000;}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;position:relative;}
+.logo img{height:44px;width:auto;display:block;}
+.menu-toggle{display:none;border:1px solid #cbd5e1;background:#fff;color:#0F172A;border-radius:10px;padding:7px 10px;font-size:20px;cursor:pointer;}
+nav{display:flex;align-items:center;gap:14px;}
+nav ul{display:flex;list-style:none;gap:8px;padding:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;}
+nav a{text-decoration:none;color:#334155;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .25s ease,color .25s ease;}
+nav a:hover{background:#e2e8f0;color:#1E3A8A;}
+.nav-cta{background:#1E3A8A;color:#fff !important;padding:10px 16px !important;border-radius:999px;box-shadow:0 8px 18px rgba(30,58,138,.2);}
+.nav-cta:hover{background:#162a63 !important;color:#fff !important;}
+
+.hero{padding:120px 0;background:#f8fafc;}
+.hero h1{font-size:42px;margin-bottom:20px;}
+.hero p{font-size:18px;color:#475569;margin-bottom:30px;max-width:700px;}
+
+.about-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;}
+.about-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:24px;}
+.about-image{width:100%;height:320px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;}
+
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.why-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.why-item h3{font-size:18px;margin-bottom:8px;}
+.why-item p{color:#475569;font-size:14px;}
+.why-item::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.7)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g2)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.why-item>*{position:relative;z-index:1;}
+.why-item:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.why-item:hover::before{opacity:1;transform:scale(1);}
+.why-item:hover p{color:#e2e8f0;}
+
+.metrics{background:linear-gradient(135deg,#1E3A8A,#0F172A);color:#fff;text-align:center;}
+.metrics .grid{gap:20px;}
+.metric{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(2px);padding:28px 20px;border-radius:12px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+.metric:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(2,6,23,.3);border-color:rgba(191,219,254,.6);}
+.metric h3{font-size:40px;line-height:1.1;letter-spacing:.4px;margin-bottom:8px;}
+.metric p{font-weight:600;font-size:16px;margin-bottom:6px;}
+.metric small{display:block;color:#cbd5e1;font-size:13px;}
+
+.highlights{background:#f1f5f9;padding:30px 0;text-align:center;}
+.highlights .container{display:flex;justify-content:space-between;flex-wrap:wrap;}
+.highlights div{font-weight:600;margin:10px;}
+
+.portfolio-img{width:100%;height:180px;object-fit:cover;border-radius:6px;margin-bottom:10px;}
+
+.clients-strip{background:#f8fafc;}
+.clients-marquee{overflow:hidden;position:relative;}
+.clients-track{display:flex;gap:16px;width:max-content;animation:clients-scroll 22s linear infinite;}
+.logo-chip{border:1px solid #e2e8f0;background:#fff;padding:16px;border-radius:8px;text-align:center;font-weight:600;color:#334155;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.logo-chip{min-width:180px;}
+.logo-chip::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.7)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g3)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.logo-chip>*{position:relative;z-index:1;}
+.logo-chip span{position:relative;z-index:1;}
+.logo-chip:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.logo-chip:hover::before{opacity:1;transform:scale(1);}
+@keyframes clients-scroll{
+0%{transform:translateX(0);}
+100%{transform:translateX(calc(-50% - 8px));}
+}
+
+.faq-item{max-width:800px;margin:15px auto;background:#fff;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;}
+.faq-question{padding:18px;font-weight:600;position:relative;}
+.faq-question::after{content:"+";position:absolute;right:20px;}
+.faq-answer{max-height:0;overflow:hidden;padding:0 18px;transition:.4s;color:#475569;}
+.faq-item.active .faq-answer{max-height:200px;padding:18px;}
+.faq-item.active .faq-question::after{content:"-";}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.contact-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:22px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.contact-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.70)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='gc' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23gc)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.contact-card>*{position:relative;z-index:1;}
+.form-group{display:flex;flex-direction:column;gap:10px;}
+.contact-card input,.contact-card textarea{padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-family:'Inter',sans-serif;}
+.contact-card textarea{resize:vertical;}
+.whatsapp-btn{display:inline-block;margin-top:12px;background:#16a34a;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600;}
+.whatsapp-btn:hover{background:#15803d;}
+.contact-card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.contact-card:hover::before{opacity:1;transform:scale(1);}
+.contact-card:hover p,.contact-card:hover h3{color:#fff !important;}
+
+footer{background:linear-gradient(180deg,#0F172A 0%,#020617 100%);color:#cbd5e1;padding:56px 0 24px;border-top:1px solid rgba(148,163,184,.25);}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;align-items:start;}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.footer-logo{height:40px;width:auto;display:block;}
+.footer-brand h4{margin:0;color:#fff;line-height:1.2;}
+footer h5{color:#fff;margin-bottom:14px;font-size:16px;font-family:'Poppins',sans-serif;}
+footer p{color:#94a3b8;font-size:14px;max-width:360px;}
+.footer-links a{color:#cbd5e1;text-decoration:none;font-size:14px;display:block;margin-bottom:8px;transition:color .25s ease,transform .25s ease;}
+.footer-links a:hover{color:#fff;transform:translateX(4px);}
+.footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(148,163,184,.2);text-align:center;color:#94a3b8;font-size:13px;}
+
+@media(max-width:992px){
+.grid{grid-template-columns:1fr;}
+.about-layout,.why-grid,.contact-wrap,.footer-grid{grid-template-columns:1fr;}
+.hero h1{font-size:30px;}
+.menu-toggle{display:block;}
+nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:10px;padding:12px;margin-top:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 14px 28px rgba(15,23,42,.12);}
+nav.open{display:flex;}
+nav ul{flex-direction:column;gap:4px;padding:4px;border-radius:12px;}
+nav a{display:block;padding:10px 12px;font-size:14px;}
+.nav-cta{text-align:center;}
+footer{text-align:center;}
+.footer-brand{justify-content:center;}
+footer p{margin:0 auto;}
+}
+</style>
+</head>
+<body id="home">
+<div id="page-loader"><div class="loader-ring"></div><p class="loader-text">Loading...</p></div>
+
+<header>
+<div class="container nav">
+<div class="logo"><img src="logo.jpeg" alt="Satyavan Tech Logo" width="176" height="44" fetchpriority="high"></div>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav id="main-nav">
+<ul>
+<li><a href="Index.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="career.html">Careers</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<a href="contact.html" class="nav-cta">Get Quote</a>
+</nav>
+</div>
+</header>
+
+<section class="hero section">
+<div class="container">
+<h1>Engineering Scalable Digital Solutions for Modern Businesses</h1>
+<p>We design and develop high-performance web applications, enterprise software systems and mobile apps that drive measurable business growth.</p>
+<a href="#contact" class="btn primary">Request Consultation</a>
+<a href="#portfolio" class="btn outline">View Portfolio</a>
+</div>
+</section>
+
+<section class="section" id="about" style="background:#f8fafc;">
+<div class="container">
+<h2>About Us</h2>
+<div class="about-layout">
+<div class="about-box">
+<h3>Built for Long-Term Technology Partnerships</h3>
+<p>Satyavan Technology helps businesses move from manual operations to measurable digital systems. We work as an engineering partner, not just a vendor, with clear planning, sprint execution and post-launch support.</p>
+<br>
+<p><strong>Mission:</strong> Deliver reliable and scalable software that increases operational speed and business value.</p>
+</div>
+<img src="logo.jpeg" alt="Satyavan Technology team" class="about-image" width="560" height="320" loading="lazy" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="container">
+<h2>Our Core Services</h2>
+<div class="grid">
+<div class="card"><h3>Web Engineering</h3><p>Corporate websites and scalable web applications.</p></div>
+<div class="card"><h3>Mobile Development</h3><p>Android and cross-platform mobile apps.</p></div>
+<div class="card"><h3>Enterprise Software</h3><p>ERP and automation systems for business growth.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="why">
+<div class="container">
+<h2>Why Choose Us</h2>
+<div class="why-grid">
+<div class="why-item"><h3>Business-First Approach</h3><p>Every feature is mapped to ROI, workflow efficiency and clear outcomes.</p></div>
+<div class="why-item"><h3>Transparent Delivery</h3><p>Weekly updates, milestone tracking and predictable delivery timeline.</p></div>
+<div class="why-item"><h3>Scalable Architecture</h3><p>Solutions are designed to grow from startup scale to enterprise demand.</p></div>
+<div class="why-item"><h3>Post-Launch Support</h3><p>Dedicated maintenance, bug fixes and optimization after deployment.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="industries" style="background:#f8fafc;">
+<div class="container">
+<h2>Industries We Serve</h2>
+<div class="grid">
+<div class="card"><span>Education</span></div>
+<div class="card"><span>Healthcare</span></div>
+<div class="card"><span>Retail</span></div>
+<div class="card"><span>Government</span></div>
+<div class="card"><span>Startups</span></div>
+<div class="card"><span>Corporate</span></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="portfolio">
+<div class="container">
+<h2>Featured Projects</h2>
+<div class="grid">
+<div class="card">
+<img src="assets/project1.jpg" alt="Training Academy Portal" class="portfolio-img" width="360" height="180" loading="lazy" decoding="async">
+<h3>Training Academy Portal</h3>
+<p>Admin dashboard and learner management system.</p>
+</div>
+<div class="card">
+<img src="assets/project2.jpg" alt="Corporate Website" class="portfolio-img" width="360" height="180" loading="lazy" decoding="async">
+<h3>Corporate Website</h3>
+<p>SEO focused website with fast loading pages.</p>
+</div>
+<div class="card">
+<img src="assets/project3.jpg" alt="Mobile Application" class="portfolio-img" width="360" height="180" loading="lazy" decoding="async">
+<h3>Mobile Application</h3>
+<p>Android app with API integration and analytics.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section clients-strip" id="clients">
+<div class="container">
+<h2>Trusted By Clients</h2>
+<div class="clients-marquee">
+<div class="clients-track">
+<div class="logo-chip"><span>OM Sai</span></div>
+<div class="logo-chip"><span>DG Production</span></div>
+<div class="logo-chip"><span>V K Aadhar Center</span></div>
+<div class="logo-chip"><span>Shree Ram Center</span></div>
+<div class="logo-chip"><span>OM Sai</span></div>
+<div class="logo-chip"><span>DG Production</span></div>
+<div class="logo-chip"><span>V K Aadhar Center</span></div>
+<div class="logo-chip"><span>Shree Ram Center</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section metrics">
+<div class="container grid">
+<div class="metric"><h3>30+</h3><p>Projects Delivered</p><small>Across web, mobile and enterprise systems</small></div>
+<div class="metric"><h3>10+</h3><p>Clients Served</p><small>Trusted by startups, SMEs and corporates</small></div>
+<div class="metric"><h3>2+</h3><p>Years Experience</p><small>Consistent delivery with long-term support</small></div>
+</div>
+</section>
+
+<section class="highlights">
+<div class="container">
+<div>&#10003; 24/7 Support</div>
+<div>&#10003; Transparent Pricing</div>
+<div>&#10003; Dedicated Project Manager</div>
+<div>&#10003; On-Time Delivery</div>
+</div>
+</section>
+
+<!--section class="section" id="testimonials">
+<div class="container">
+<h2>Client Testimonials</h2>
+<div class="grid">
+<div class="card"><p>"Professional team and on-time delivery."</p><strong>- DG </strong></div>
+<div class="card"><p>"Highly recommend for enterprise systems."</p><strong>- Startup Founder</strong></div>
+<div class="card"><p>"Improved our workflow efficiency."</p><strong>- Corporate Client</strong></div>
+</div>
+</div>
+</!--section-->
+
+<section class="section" id="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+<div class="faq-question">How long does development take?</div>
+<div class="faq-answer">Usually 2 to 6 weeks depending on complexity.</div>
+</div>
+<div class="faq-item">
+<div class="faq-question">Do you provide maintenance?</div>
+<div class="faq-answer">Yes, full post-launch support is available.</div>
+</div>
+</section>
+
+<section class="section" id="contact" style="background:#f8fafc;">
+<div class="container">
+<h2>Contact Us</h2>
+<div class="contact-wrap">
+<div class="contact-card">
+<h3>Request a Free Consultation</h3>
+<p style="color:#475569;margin:8px 0 16px;">Tell us your requirements and we will get back within 24 hours.</p>
+<form action="thank-you.html" method="get" class="form-group">
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email Address" required>
+<textarea name="message" rows="5" placeholder="Project Requirements" required></textarea>
+<button type="submit" class="btn primary">Submit Inquiry</button>
+</form>
+</div>
+<div class="contact-card">
+<h3>Quick Contact</h3>
+<p><strong>Email:</strong> ksatyavan81@gmail.com</p>
+<p><strong>Address:</strong> Ausa Maharashtra 413520</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-grid">
+<div>
+<div class="footer-brand">
+<img src="logo.jpeg" alt="Satyavan Tech Logo" class="footer-logo" width="160" height="40" loading="lazy" decoding="async">
+</div>
+<p>Digital Engineering and Software Company delivering scalable web, mobile and enterprise solutions.</p>
+</div>
+<div class="footer-links">
+<h5>Contact</h5>
+<a href="mailto:ksatyavan81@gmail.com">Email: ksatyavan81@gmail.com</a>
+<a href="#">Address: Ausa Maharashtra 413520</a>
+<a href="#">Working Hours: Mon-Sat, 10:00 AM - 7:00 PM</a>
+</div>
+<div class="footer-links">
+<h5>Quick Pages</h5>
+<a href="Index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="career.html">Careers</a>
+<a href="contact.html">Contact</a>
+<a href="404.html">404 Page</a>
+</div>
+<div class="footer-links">
+<h5>Connect With Us</h5>
+<a href="#">LinkedIn</a>
+<a href="#">GitHub</a>
+<a href="#">Instagram</a>
+</div>
+</div>
+<div class="container footer-bottom">&copy; 2026 Satyavan Technology. All Rights Reserved.</div>
+</footer>
+
+<script>
+document.body.classList.add('loading');
+const pageLoader=document.getElementById('page-loader');
+window.addEventListener('load',()=>{
+if(pageLoader){
+pageLoader.classList.add('hide');
+setTimeout(()=>{pageLoader.style.display='none';},400);
+}
+document.body.classList.remove('loading');
+});
+
+const menuToggle=document.querySelector('.menu-toggle');
+const mainNav=document.querySelector('#main-nav');
+if(menuToggle&&mainNav){
+menuToggle.addEventListener('click',()=>{
+const isOpen=mainNav.classList.toggle('open');
+menuToggle.setAttribute('aria-expanded',String(isOpen));
+});
+}
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+item.addEventListener('click',()=>item.classList.toggle('active'));
+});
+
+document.body.classList.add('no-select');
+const shield=document.createElement('div');
+shield.id='capture-shield';
+shield.innerHTML='<div><h3 style="font-family:Poppins,sans-serif;margin-bottom:8px;">Protected Content</h3><p>Screenshots and copying are restricted on this website.</p></div>';
+document.body.appendChild(shield);
+
+const showShield=(ms=1400)=>{
+shield.classList.add('active');
+setTimeout(()=>shield.classList.remove('active'),ms);
+};
+
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+
+document.addEventListener('keydown',e=>{
+const k=e.key.toLowerCase();
+const blockedCombo=e.ctrlKey&&(k==='u'||k==='s'||k==='p'||(e.shiftKey&&(k==='i'||k==='j'||k==='c')));
+if(e.key==='PrintScreen'||blockedCombo){
+e.preventDefault();
+showShield();
+}
+});
+</script>
+
+</body>
+</html>

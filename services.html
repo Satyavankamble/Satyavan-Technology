@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | Satyavan Technology</title>
+<meta name="description" content="Explore Satyavan Technology services including web engineering, mobile development, enterprise software, UI/UX design, and support.">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;color:#0F172A;background:#fff;line-height:1.6;}
+body.loading{overflow:hidden;}
+#page-loader{position:fixed;inset:0;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:99998;transition:opacity .35s ease,visibility .35s ease;}
+#page-loader.hide{opacity:0;visibility:hidden;}
+.loader-ring{width:44px;height:44px;border:4px solid #dbeafe;border-top-color:#1E3A8A;border-radius:50%;animation:spin .9s linear infinite;}
+.loader-text{font-family:'Poppins',sans-serif;font-size:14px;color:#334155;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.no-select{-webkit-user-select:none;user-select:none;}
+#capture-shield{position:fixed;inset:0;background:rgba(2,6,23,.96);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:99999;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+#capture-shield.active{opacity:1;pointer-events:auto;}
+@media print{body{display:none !important;}}
+.container{width:90%;max-width:1200px;margin:auto;}
+.section{padding:80px 0;}
+h1,h2,h3{font-family:'Poppins',sans-serif;}
+h2{font-size:32px;margin-bottom:34px;text-align:center;}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;transition:.25s;}
+.primary{background:#1E3A8A;color:#fff;}
+.primary:hover{background:#162a63;}
+.outline{border:2px solid #1E3A8A;color:#1E3A8A;}
+.outline:hover{background:#1E3A8A;color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+
+header{position:sticky;top:0;background:rgba(255,255,255,.92);border-bottom:1px solid #e2e8f0;backdrop-filter:blur(10px);z-index:1000;}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;}
+.logo img{height:44px;width:auto;display:block;}
+nav ul{display:flex;list-style:none;gap:10px;background:#f8fafc;padding:6px;border:1px solid #e2e8f0;border-radius:999px;}
+nav a{text-decoration:none;color:#334155;padding:8px 12px;border-radius:999px;font-weight:500;}
+nav a:hover,nav a.active{background:#e2e8f0;color:#1E3A8A;}
+
+.hero{background:linear-gradient(135deg,#f8fafc,#eef2ff);padding:90px 0;}
+.hero h1{font-size:42px;margin-bottom:12px;}
+.hero p{max-width:760px;color:#475569;font-size:18px;}
+
+.service-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.service-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.70)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.service-card>*{position:relative;z-index:1;}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.service-card:hover::before{opacity:1;transform:scale(1);}
+.service-card h3{margin-bottom:8px;font-size:20px;}
+.service-card p{color:#475569;font-size:15px;transition:color .3s ease;}
+.service-card:hover p{color:#e2e8f0;}
+.price-tag{display:inline-block;margin:10px 0 12px;background:#e0e7ff;color:#1e3a8a;font-weight:700;font-size:14px;padding:6px 10px;border-radius:999px;}
+.service-list{padding-left:18px;color:#475569;font-size:14px;}
+.service-list li{margin-bottom:6px;}
+.pricing-note{margin-top:16px;text-align:center;color:#64748b;font-size:14px;}
+.service-card:hover .service-list{color:#e2e8f0;}
+.service-card:hover .price-tag{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);}
+
+.process{background:#f8fafc;}
+.step{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,color .3s ease;}
+.step::before{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(15,23,42,.78),rgba(30,58,138,.70)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='gs' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23gs)'/%3E%3Ccircle cx='160' cy='140' r='140' fill='rgba(255,255,255,.14)'/%3E%3Ccircle cx='640' cy='420' r='170' fill='rgba(255,255,255,.10)'/%3E%3Cpath d='M0 520 L240 360 L430 470 L620 300 L800 430 L800 600 L0 600 Z' fill='rgba(255,255,255,.12)'/%3E%3C/svg%3E");background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity .35s ease,transform .35s ease;z-index:0;}
+.step>*{position:relative;z-index:1;}
+.step strong{display:block;color:#1E3A8A;margin-bottom:6px;transition:color .3s ease;}
+.step p{color:#475569;transition:color .3s ease;}
+.step:hover{transform:translateY(-8px);box-shadow:0 14px 30px rgba(30,58,138,.16);border-color:#1E3A8A;color:#fff;}
+.step:hover::before{opacity:1;transform:scale(1);}
+.step:hover strong,.step:hover p{color:#fff;}
+
+.cta{background:#0F172A;color:#fff;text-align:center;}
+.cta p{color:#cbd5e1;max-width:700px;margin:8px auto 22px;}
+
+footer{background:linear-gradient(180deg,#0F172A,#020617);color:#cbd5e1;padding:44px 0 20px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.footer-logo{height:38px;width:auto;display:block;}
+footer h4{color:#fff;margin-bottom:10px;}
+footer a{color:#cbd5e1;text-decoration:none;display:block;margin-bottom:6px;}
+footer a:hover{color:#fff;}
+.footer-bottom{margin-top:20px;padding-top:14px;border-top:1px solid rgba(148,163,184,.22);text-align:center;font-size:13px;color:#94a3b8;}
+
+@media(max-width:992px){
+.grid,.footer-grid{grid-template-columns:1fr;}
+.hero h1{font-size:30px;}
+nav ul{flex-wrap:wrap;border-radius:12px;}
+}
+</style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-ring"></div><p class="loader-text">Loading...</p></div>
+<header>
+<div class="container nav">
+<a class="logo" href="Index.html"><img src="logo.jpeg" alt="Satyavan Tech Logo"></a>
+<nav>
+<ul>
+<li><a href="Index.html">Home</a></li>
+<li><a class="active" href="services.html">Services</a></li>
+<li><a href="Index.html#portfolio">Portfolio</a></li>
+<li><a href="Index.html#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Our Services</h1>
+<p>We design and deliver reliable digital products for businesses that need scalable web platforms, mobile applications and enterprise-grade software systems.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2>Core Engineering Services</h2>
+<div class="grid">
+<div class="service-card">
+<h3>Websites</h3>
+<p>Business websites, web portals and robust web applications with performance-first architecture.</p>
+<span class="price-tag">Starting at Rs. 25,000</span>
+<ul class="service-list">
+<li>UI design + responsive pages</li>
+<li>Admin/content management setup</li>
+<li>Basic SEO and speed optimization</li>
+</ul>
+</div>
+<div class="service-card">
+<h3>Mobile Development</h3>
+<p>Native Android and cross-platform apps focused on speed, usability and long-term maintainability.</p>
+<span class="price-tag">Starting at Rs. 60,000</span>
+<ul class="service-list">
+<li>Android or Flutter app build</li>
+<li>API integration and testing</li>
+<li>Play Store deployment support</li>
+</ul>
+</div>
+<div class="service-card">
+<h3>Enterprise Software</h3>
+<p>Custom ERP, CRM and workflow automation solutions to streamline operations and reporting.</p>
+<span class="price-tag">Starting at Rs. 1,20,000</span>
+<ul class="service-list">
+<li>Role-based dashboards and modules</li>
+<li>Reports, analytics and automation</li>
+<li>Team onboarding and training</li>
+</ul>
+</div>
+<div class="service-card">
+<h3>UI/UX Design</h3>
+<p>Modern and user-focused interface design systems for web and mobile digital products.</p>
+<span class="price-tag">Starting at Rs. 18,000</span>
+<ul class="service-list">
+<li>Wireframes and page flow</li>
+<li>Design system and components</li>
+<li>Clickable prototype delivery</li>
+</ul>
+</div>
+<div class="service-card">
+<h3>API & Integrations</h3>
+<p>Third-party integrations, payment systems, internal APIs and cloud service connectivity.</p>
+<span class="price-tag">Starting at Rs. 15,000</span>
+<ul class="service-list">
+<li>Payment, SMS, email integrations</li>
+<li>Secure API implementation</li>
+<li>Documentation and handover</li>
+</ul>
+</div>
+<div class="service-card">
+<h3>Support & Maintenance</h3>
+<p>Post-launch monitoring, bug fixing, feature enhancement and security updates.</p>
+<span class="price-tag">Starting at Rs. 8,000 / month</span>
+<ul class="service-list">
+<li>Monthly maintenance and updates</li>
+<li>Bug fixes and uptime checks</li>
+<li>Priority support options</li>
+</ul>
+</div>
+</div>
+<p class="pricing-note">Final pricing depends on project scope, timeline, integrations and custom requirements.</p>
+</div>
+</section>
+
+<section class="section process">
+<div class="container">
+<h2>How We Deliver</h2>
+<div class="grid">
+<div class="step"><strong>1. Discovery</strong><p>Understand your business, users and success metrics.</p></div>
+<div class="step"><strong>2. Planning</strong><p>Create roadmap, timeline and sprint-level deliverables.</p></div>
+<div class="step"><strong>3. Build & Launch</strong><p>Develop, test and deploy with quality and security checks.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section cta">
+<div class="container">
+<h2>Need a Custom Service Package?</h2>
+<p>Tell us your requirements and we will suggest a practical and cost-effective implementation plan.</p>
+<a href="Index.html#contact" class="btn primary">Talk to Our Team</a>
+<a href="Index.html#portfolio" class="btn outline">View Work</a>
+</div>
+</section>
+
+<footer>
+<div class="container footer-grid">
+<div>
+<div class="footer-brand">
+<img src="logo.jpeg" alt="Satyavan Tech Logo" class="footer-logo">
+<h4>Satyavan Technology</h4>
+</div>
+<p>Digital engineering company for scalable software products.</p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<a href="Index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="Index.html#contact">Contact</a>
+</div>
+<div>
+<h4>Contact</h4>
+<a href="mailto:ksatyavan81@gmail.com">ksatyavan81@gmail.com</a>
+</div>
+</div>
+<div class="container footer-bottom">&copy; 2026 Satyavan Technology. All Rights Reserved.</div>
+</footer>
+
+<script>
+document.body.classList.add('loading');
+const pageLoader=document.getElementById('page-loader');
+window.addEventListener('load',()=>{
+if(pageLoader){
+pageLoader.classList.add('hide');
+setTimeout(()=>{pageLoader.style.display='none';},400);
+}
+document.body.classList.remove('loading');
+});
+
+document.body.classList.add('no-select');
+const shield=document.createElement('div');
+shield.id='capture-shield';
+shield.innerHTML='<div><h3 style="font-family:Poppins,sans-serif;margin-bottom:8px;">Protected Content</h3><p>Screenshots and copying are restricted on this website.</p></div>';
+document.body.appendChild(shield);
+
+const showShield=(ms=1400)=>{
+shield.classList.add('active');
+setTimeout(()=>shield.classList.remove('active'),ms);
+};
+
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+
+document.addEventListener('keydown',e=>{
+const k=e.key.toLowerCase();
+const blockedCombo=e.ctrlKey&&(k==='u'||k==='s'||k==='p'||(e.shiftKey&&(k==='i'||k==='j'||k==='c')));
+if(e.key==='PrintScreen'||blockedCombo){
+e.preventDefault();
+showShield();
+}
+});
+</script>
+</body>
+</html>
